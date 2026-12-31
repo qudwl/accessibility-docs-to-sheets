@@ -4,7 +4,7 @@
  */
 
 const json2md = require("json2md");
-const YAML = require("yamljs");
+const YAML = require("js-yaml");
 const _last = require("lodash").last;
 const _get = require("lodash").get;
 const _repeat = require("lodash").repeat;
@@ -297,7 +297,7 @@ function convertJsonToMarkdown({ content, metadata }) {
   // Do NOT move the formatting of the following lines
   // to prevent markdown parsing errors
   return `---
-${YAML.stringify(metadata)}
+${YAML.dump(metadata)}
 ---
 
 ${json2md(content)}`;
